@@ -227,7 +227,7 @@ person you can run a node today.
 
 <br>
 
-The faucet gives a little tOYS for gas, far less than a bond. Say on your issue that you are ready for the bond, and
+The faucet gives 1 tOYS once every 7 days, for gas; far less than a bond. Say on your issue that you are ready for the bond, and
 OysBio answers there. tOYS has no value.
 
 </details>
@@ -277,7 +277,8 @@ Treat it as public: replace the key or the password at once, then follow [SECURI
 
 **See it live:** [validators on the Mainnet](https://explorer.oys.bio/validators) ·
 [validators on the Testnet](https://explorer-testnet.oys.bio/validators) ·
-[status](https://status.oys.bio) · [staking](https://oys.bio/validators)
+[status](https://status.oys.bio) · [staking](https://oys.bio/validators) ·
+[the application in short](https://oys.bio/validator-application)
 
 **Source and help:** [OYS-BIO-CHAIN](https://github.com/OYSBIOCHAIN/OYS-BIO-CHAIN) (the node and its releases) ·
 [report a bug](https://github.com/OYSBIOCHAIN/OYS-BIO-CHAIN/issues/new/choose) ·
