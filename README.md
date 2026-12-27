@@ -32,7 +32,13 @@ cp node.env.example node.env && sed -i "s/^NAT=.*/NAT=any/" node.env
 ./oysbio-node.sh info             # in a second terminal: block, safe block, peers
 ```
 
-macOS, Windows, a system service and a faster start from a snapshot: [Run a node](https://docs.oys.bio/run-a-node).
+Want your own RPC for a wallet or an app? Set `ROLE=rpc` in `node.env` before the start; that is free too. Every step, also
+the snapshot and the RPC, is in the **[complete guide](GUIDE.md)**.
+
+> [!NOTE]
+> A node needs another node to get new blocks from. While the list of
+> [public seed nodes](https://docs.oys.bio/snapshots#seed-nodes) is empty, start from a snapshot: your node checks the chain up to
+> that block and waits there until it has a peer.
 
 **Only a validator needs an application.** The rest of this page is about that.
 
@@ -44,7 +50,7 @@ confirms the blocks of the others. A new validator joins only when more than hal
 | | Node | Validator |
 | :-- | :-- | :-- |
 | **What it does** | Checks every block | Checks every block, and seals new ones |
-| **Who can run it** | Anyone, today | An authorized partner, after a check and a vote |
+| **Who can run it** | Anyone | An accepted partner, after a check, a trial of 30 days and a vote |
 | **Cost** | Your own machine and internet | The same, and a locked bond of 1,000,000 OYS (Testnet: tOYS, no value) |
 | **Reward** | None | A target rate on the bond, from the reward pool, not guaranteed |
 | **Start** | The commands above | The [application form](https://github.com/OYSBIOCHAIN/OYS-BIO-VALIDATORS/issues/new?template=validator_application.yml) |
@@ -65,46 +71,61 @@ future, and on the Mainnet rewards are paid from month 19 after the listing. Mor
 - **People:** someone who can act within the hour when the OysBio team asks for a halt.
 - **An organization** that can show who it is and sign a partner agreement.
 
+## The rules
+
+All of them count. If one is missing, the application waits or is declined.
+
+| | Rule |
+| :-- | :-- |
+| **1. Known** | A real organization with a website. OysBio checks who you are and you sign a partner agreement |
+| **2. One each** | One organization runs one validator |
+| **3. Proven key** | You make the keys on your own server and sign with them. A key from someone else is refused |
+| **4. Trial** | Your Testnet node runs 30 days in a row and is online at least 95% of the time |
+| **5. Fixed address** | A fixed public IP, given to OysBio in private. Tell us before it changes |
+| **6. Two yeses** | Two people of the OysBio team must agree, not one |
+| **7. Bond** | 1,000,000 OYS locked in the staking contract (Testnet: tOYS, no value) |
+| **8. Vote** | More than half of the current validators vote for you, on the chain |
+| **9. Stay online** | Below 95% in 30 days you get a warning and 7 days to repair it. After that the validators can vote you out. Rewards can stop while the node is down |
+
 ## How to become one
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"primaryColor": "#0c5f5a", "primaryTextColor": "#f3f7ee", "primaryBorderColor": "#072e2b", "lineColor": "#687c74", "edgeLabelBackground": "#f3f7ee", "tertiaryTextColor": "#072e2b", "fontSize": "14px"}}}%%
 flowchart LR
-  A["Run a<br/>Testnet node"] --> B["Apply<br/>in public"]
-  B --> C["OysBio checks<br/>the operator"]
-  C --> D["The validators<br/>vote"]
-  D --> E["Your node<br/>seals blocks"]
-  style E fill:#b9f055,color:#072e2b,stroke:#7fb12c
+  A["Application<br/>issue"] --> B["Pull request<br/>with public keys"]
+  B --> C["Automatic<br/>check"]
+  C --> D["30 days<br/>on the Testnet"]
+  D --> E["Two people<br/>decide"]
+  E --> F["The validators<br/>vote"]
+  F --> G["Your node<br/>seals blocks"]
+  style G fill:#b9f055,color:#072e2b,stroke:#7fb12c
 ```
 
-1. **Run a Testnet node** with the commands above and `NET=testnet`. You can apply before it is ready, but a node that
-   already runs says more than a plan.
-2. **Apply.** Open the [application form](https://github.com/OYSBIOCHAIN/OYS-BIO-VALIDATORS/issues/new?template=validator_application.yml):
-   five short fields and three confirmations. It becomes a public issue.
-3. **Check.** OysBio reads it, asks questions on the issue, and checks identity and the partner agreement in private.
-4. **Vote.** OysBio publishes a node release that knows your public seal key. Then the current validators vote, on the
-   chain, for everyone to see.
-5. **Seal.** With more than half of the votes your node starts sealing by itself. The explorer shows it with its first
-   block.
+| Step | Who | Where |
+| :-- | :-- | :-- |
+| 1. Open the [application form](https://github.com/OYSBIOCHAIN/OYS-BIO-VALIDATORS/issues/new?template=validator_application.yml) | You | Public issue |
+| 2. Make your keys and [open a pull request](GUIDE.md#4-open-the-pull-request) with the public ones | You | Your server, then GitHub |
+| 3. The file is checked: complete, signed by your key, not used twice, nothing secret in it | Automatic | Pull request |
+| 4. Send papers, IP address and enode | You | In private |
+| 5. Trial of 30 days | Your node | Testnet |
+| 6. Two people decide, and the pull request is merged | OysBio | GitHub |
+| 7. A node release gets your public key, then the validators vote | OysBio and the validators | On the chain |
+| 8. Your node starts sealing by itself | Automatic | Your server |
 
-The Testnet and the Mainnet are separate, each with its own keys and its own vote. Being a validator on one does not make
-you one on the other.
+**The permission is not a key.** OysBio never makes a key for you and never sends you one. A merged pull request alone does not
+make you a validator either: without the release and the vote your node cannot seal.
 
-## How an application is reviewed
+The Testnet and the Mainnet are separate, each with its own keys and its own vote.
 
-We look at four things: who you are, what you have run before, whether the server and its monitoring fit, and how your
-Testnet node behaves. A label on the issue shows where it stands.
+A label on the issue shows where it stands:
 
 | Label | Meaning |
 | :-- | :-- |
 | `received` | It waits for a first reading |
-| `questions` | We asked something on the issue and wait for your answer |
-| `testnet trial` | Your node runs on the Testnet, and we watch how it does |
+| `questions` | We asked something and wait for your answer |
+| `testnet trial` | You can open the pull request; then your node is watched for 30 days |
 | `accepted` | OysBio has accepted the operator; the vote can start |
 | `declined` | Not this time; the reason is on the issue |
-
-The decision is written on the issue. An application is not an approval, and an accepted operator is a validator only
-after the vote.
 
 ## What stays private
 
@@ -112,15 +133,22 @@ after the vote.
 | :-- | :-- | :-- |
 | Name, country and website | Papers that show who you are | Private keys and seal keys |
 | Your reason and your experience | The partner agreement | Passwords |
-| Hardware, hosting provider and region | The enode and IP address of the server | Recovery phrases |
+| Hardware, provider, region, and the public keys | The enode and IP address of the server | Recovery phrases |
 
 OysBio arranges the private part on your issue. Do not send papers to someone who writes to you first, and never give
 anyone a private key or a recovery phrase, also not in the name of OysBio.
 
-## An example
+## Examples
+
+| File | For |
+| :-- | :-- |
+| [node.env](examples/node.env) | A normal node. No application needed |
+| [rpc.env](examples/rpc.env) | A node with your own RPC. No application needed |
+| [validator.env](examples/validator.env) | A validator behind two sentry nodes |
+| [validator-application.json](examples/validator-application.json) | The file for the pull request, complete and correctly signed |
 
 <details>
-<summary><b>Example of a good application (made-up organization)</b></summary>
+<summary><b>The application issue, filled in (made-up organization)</b></summary>
 
 <br>
 
@@ -158,7 +186,7 @@ the bond is not money we need for our daily work.
 
 ### Testnet node
 
-Full node since 2 December 2026, in sync, one restart for an update. No validator address yet.
+Not started yet. The server is ready, and we will make the keys on it after the first answer.
 
 ### Please confirm
 
@@ -237,6 +265,7 @@ Treat it as public: replace the key or the password at once, then follow [SECURI
 
 | Guide | What you find there |
 | :-- | :-- |
+| **[The complete guide](GUIDE.md)** | Node, RPC, keys, pull request, trial, vote and daily work, step by step |
 | [Run a node](https://docs.oys.bio/run-a-node) | Install on Linux, macOS or Windows, run it as a service, fix common problems |
 | [Downloads](https://docs.oys.bio/downloads) | The current release with its checksums |
 | [Snapshots](https://docs.oys.bio/snapshots) | Start from a daily copy of the chain instead of the first block |

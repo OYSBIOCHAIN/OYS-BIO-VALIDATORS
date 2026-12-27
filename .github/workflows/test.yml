@@ -1,0 +1,17 @@
+# Tests of the application check, on every change of the main branch.
+name: Tests
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          git clone --quiet --depth 1 "https://github.com/$REPO.git" main && cd main
+          node --test .github/check/check.test.mjs
