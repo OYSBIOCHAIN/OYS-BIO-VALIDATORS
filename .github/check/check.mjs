@@ -114,7 +114,7 @@ async function pr() {
     if (!r.bad.length) {
       const a = JSON.parse(text);
       if (a.github.toLowerCase() !== AUTHOR.toLowerCase()) r.bad.push('github: open the pull request with the account that is named in the file.');
-      const q = await fetch(`https://api.github.com/repos/${REPO}/issues/${a.application}`, { headers: { authorization: `Bearer ${GH_TOKEN}`, accept: 'application/vnd.github+json' } });
+      const q = await fetch(`https://api.github.com/repos/${REPO}/issues/${a.application}`, { headers: { accept: 'application/vnd.github+json', ...(GH_TOKEN ? { authorization: `Bearer ${GH_TOKEN}` } : {}) } });
       if (q.status !== 200 && q.status !== 404 && q.status !== 410) throw new Error('GitHub API ' + q.status);
       const issue = q.status === 200 ? await q.json() : null;
       if (!issue || issue.pull_request || issue.user.login.toLowerCase() !== AUTHOR.toLowerCase()) r.bad.push('application: this must be the number of the application issue that you opened yourself.');

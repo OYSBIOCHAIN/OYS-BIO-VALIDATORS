@@ -9,3 +9,4 @@ keystore/
 data/
 UTC--*
 password*
+!examples/*.env

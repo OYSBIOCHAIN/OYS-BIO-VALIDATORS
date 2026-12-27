@@ -8,6 +8,7 @@ From nothing to a node, to your own RPC, to a validator that seals blocks. Comma
 | Keep my own copy of the chain | [1. Run a node](#1-run-a-node) | None, it is free |
 | Give my wallet or app its own RPC | [2. Run an RPC node](#2-run-an-rpc-node) | None, it is free |
 | Seal blocks and earn | [3. Apply as a validator](#3-apply-as-a-validator) | Every step from 3 to 8 |
+| See if my node is healthy | [9. Watch your node](#9-watch-your-node) | None |
 
 ## 1. Run a node
 
@@ -207,6 +208,31 @@ Meanwhile, set up what a validator needs:
   [Moving to a new server](https://docs.oys.bio/validators) first: the lock file matters.
 - **A key may have leaked:** write to [security@oys.bio](mailto:security@oys.bio) at once. The validators vote the old address out.
 - **Leaving:** ask to leave when your lock has ended. The bond can be withdrawn 21 days later.
+
+## 9. Watch your node
+
+| What | Where |
+| :-- | :-- |
+| Any node: block, safe block, peers | `./oysbio-node.sh info` on your server |
+| Any node: live log | `journalctl -u oysbio-node-mainnet -f` (Testnet: `oysbio-node-testnet`), when it runs as a service |
+| RPC node: does it answer | The `curl` test in [part 2](#2-run-an-rpc-node) |
+| Validators: blocks sealed, last seen, open votes | [Mainnet](https://explorer.oys.bio/validators) and [Testnet](https://explorer-testnet.oys.bio/validators) explorer |
+| The network and the OysBio services | [status.oys.bio](https://status.oys.bio) |
+
+A normal node or RPC node is **not** listed on the explorer: only you see it, on your own server. A validator is listed from its
+first block.
+
+**A simple alarm.** Save this as `watch.sh` in the package folder and let cron run it every minute. Put your own mail or chat
+command in the place of `echo`:
+
+```bash
+#!/usr/bin/env bash
+cd "$(dirname "$0")"
+AGE=$(./oysbio-node.sh info 2>/dev/null | sed -n 's/^block .*(\([0-9]*\) s ago).*/\1/p')
+DISK=$(df --output=pcent . | tail -1 | tr -dc 0-9)
+[ "${AGE:-9999}" -lt 120 ] || echo "ALARM: no new block for ${AGE:-many} seconds, or the node is down"
+[ "$DISK" -lt 80 ] || echo "ALARM: disk $DISK% full"
+```
 
 ## When something does not work
 
