@@ -1,0 +1,59 @@
+name: Validator application
+description: Propose your organization as a partner validator. A normal node needs no application.
+title: "Validator application: "
+labels: [received]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is **public**. Never write a private key, a password, a recovery phrase, a server address, an enode or personal documents here. We ask for what we need later, in private.
+
+        The [README](https://github.com/OYSBIOCHAIN/OYS-BIO-VALIDATORS#readme) explains every step and has a filled example. Every new validator starts on the Testnet. The Mainnet is not open for applications yet: staking there opens after an external audit of the staking contract, commissioned once funding is available.
+
+        **Only want to run a node?** That is free and open to everyone, without this form: [Run a node](https://docs.oys.bio/run-a-node). A node checks the chain for yourself. It earns no reward.
+  - type: input
+    id: organization
+    attributes:
+      label: Organization
+      description: Name, country and website
+      placeholder: "Your organization, country, https://your-website.example"
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why do you want to run a validator?
+      description: What your organization does, and what it wants from the network. A few sentences are enough.
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: Experience
+      description: Servers or blockchain nodes you run today, with public links where you have them
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Planned setup
+      description: Hardware, hosting provider and region, monitoring, and who answers when it is down. No IP address.
+      placeholder: "4 CPU cores, 8 GB RAM, 100 GB SSD, fixed public IP, synchronised clock"
+    validations:
+      required: true
+  - type: input
+    id: testnet
+    attributes:
+      label: Testnet node
+      description: Since when does your Testnet node run? A block explorer address of yours, if you have one. Leave empty if you have not started.
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Please confirm
+      options:
+        - label: I read the README. Reward rates are targets from a reward pool, not guaranteed.
+          required: true
+        - label: I understand that an application is not an approval, and that OysBio checks the operator before any vote.
+          required: true
+        - label: I wrote no secrets, server addresses or personal documents here.
+          required: true

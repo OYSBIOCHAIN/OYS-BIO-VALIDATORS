@@ -1,0 +1,22 @@
+# Creates the labels that the application form and the README use.
+name: Labels
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/labels.yml]
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          gh label create "received" --force --color 0c5f5a --description "Waits for a first reading"
+          gh label create "questions" --force --color d9a441 --description "We asked something and wait for the answer"
+          gh label create "testnet trial" --force --color 4c9f8b --description "The node runs on the Testnet and is watched"
+          gh label create "accepted" --force --color b9f055 --description "The operator is accepted; the vote can start"
+          gh label create "declined" --force --color 9aa5a0 --description "Not this time; the reason is on the issue"

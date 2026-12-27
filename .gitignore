@@ -1,0 +1,11 @@
+# keys, node data and passwords never belong here
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.keystore
+keystore/
+data/
+UTC--*
+password*

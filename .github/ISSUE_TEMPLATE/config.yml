@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Run a node (free, no application)
+    url: https://docs.oys.bio/run-a-node
+    about: Anyone can run a node today. Install it, let it sync, use a snapshot, fix common problems.
+  - name: Report a security problem
+    url: https://github.com/OYSBIOCHAIN/OYS-BIO-VALIDATORS/security/advisories/new
+    about: In private, never in a public issue. Or write to security@oys.bio.
+  - name: A bug in the node or the chain
+    url: https://github.com/OYSBIOCHAIN/OYS-BIO-CHAIN/issues/new/choose
+    about: Bug reports and ideas belong in the repository of the chain.
