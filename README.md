@@ -2,6 +2,8 @@
   <a href="https://oys.bio/validators"><img src=".github/assets/oysbio-validators-github-banner.png" alt="Run a node, free for everyone. Apply to run a validator." width="100%"></a>
 </p>
 
+<h3 align="center">$OYS - Powering a healthier world</h3>
+
 <p align="center">
   <a href="https://docs.oys.bio/downloads"><img src=".github/assets/pill-downloads.png" alt="Downloads" height="40"></a>&nbsp;
   <a href="https://docs.oys.bio/run-a-node"><img src=".github/assets/pill-runanode.png" alt="Run a node" height="40"></a>&nbsp;
