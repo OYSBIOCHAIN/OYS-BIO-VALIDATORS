@@ -21,7 +21,7 @@ and your internet. A node checks every block for you and gives you your own acce
 You need 2 CPU cores, 4 GB RAM and a 50 GB SSD. On Linux:
 
 ```bash
-VERSION=1.6.5        # the current release: docs.oys.bio/downloads
+VERSION=1.6.6        # the current release: docs.oys.bio/downloads
 NET=mainnet          # or testnet
 curl -fsSLO https://docs.oys.bio/downloads/$VERSION/oysbio-node-$VERSION-$NET.tar.gz
 curl -fsSLO https://docs.oys.bio/downloads/$VERSION/oysbio-node-$VERSION-$NET.SHA256SUMS
