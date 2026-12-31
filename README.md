@@ -57,7 +57,8 @@ confirms the blocks of the others. A new validator joins only when more than hal
 | **Reward** | None | A target rate on the bond, from the reward pool, not guaranteed |
 | **Start** | The commands above | The [application form](https://github.com/OYSBIOCHAIN/OYS-BIO-VALIDATORS/issues/new?template=validator_application.yml) |
 
-The target rates are 15% a year for a lock of 6 months, 17% for 1 year and 20% for 3 years. They can change for the
+The target rates are 15% a year for a lock of 6 months, 17% for 1 year and 20% for 3 years. That is the whole reward: 75% of
+it is for the validator (11.25%, 12.75% and 15%) and 25% goes to GHAI, the Global Health Access Initiative. They can change for the
 future, and on the Mainnet rewards are paid from month 19 after the listing. More on
 [oys.bio/validators](https://oys.bio/validators).
 
